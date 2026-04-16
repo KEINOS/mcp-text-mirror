@@ -31,10 +31,11 @@ const (
 
 // Service metadata.
 const (
-	serviceName    = "text-mirror"
-	serviceVersion = "(devel)" // default version if not set in build info
-	serviceTitle   = "Text mirroring/reversing tool"
-	revisionLen    = 7 // short revision length for display
+	serviceName     = "text-mirror"
+	serviceVersion  = "(devel)" // default version if not set in build info
+	serviceTitle    = "Text mirroring/reversing tool"
+	serviceWebsiteURL = "https://github.com/KEINOS/mcp-text-mirror"
+	revisionLen     = 7 // short revision length for display
 
 	toolName        = "mirror"
 	toolDescription = "Reverses the given UTF-8 text"
@@ -159,9 +160,11 @@ func run(ctx context.Context) error {
 func newServer() *mcp.Server {
 	server := mcp.NewServer(
 		&mcp.Implementation{
-			Name:    serviceName,
-			Title:   serviceTitle,
-			Version: GetServiceVersion(),
+			Name:       serviceName,
+			Title:      serviceTitle,
+			Version:    GetServiceVersion(),
+			WebsiteURL: serviceWebsiteURL,
+			Icons:      []mcp.Icon{}, // MCP spec allows empty icons
 		},
 		&mcp.ServerOptions{}, //nolint:exhaustruct // use default options
 	)
